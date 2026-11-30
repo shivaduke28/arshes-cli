@@ -1,4 +1,4 @@
-module github.com/shivaduke28/arshes-cli
+module github.com/shivaduke28/arshes-cli/v2
 
 go 1.24.2
 

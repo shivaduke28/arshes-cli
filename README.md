@@ -9,7 +9,7 @@ Arshes CLI implements the [Arshes Remote Editor Protocol v2](https://arshes.shiv
 ## Installation
 
 ```bash
-go install github.com/shivaduke28/arshes-cli/cmd/arshes@latest
+go install github.com/shivaduke28/arshes-cli/v2/cmd/arshes@latest
 ```
 
 ### Requirements

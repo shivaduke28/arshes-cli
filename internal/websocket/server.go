@@ -17,7 +17,7 @@ import (
 	"time"
 
 	"github.com/gorilla/websocket"
-	"github.com/shivaduke28/arshes-cli/internal/protocol"
+	"github.com/shivaduke28/arshes-cli/v2/internal/protocol"
 )
 
 var upgrader = websocket.Upgrader{

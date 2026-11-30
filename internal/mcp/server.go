@@ -16,8 +16,8 @@ import (
 
 	"github.com/mark3labs/mcp-go/mcp"
 	"github.com/mark3labs/mcp-go/server"
-	"github.com/shivaduke28/arshes-cli/internal/protocol"
-	ws "github.com/shivaduke28/arshes-cli/internal/websocket"
+	"github.com/shivaduke28/arshes-cli/v2/internal/protocol"
+	ws "github.com/shivaduke28/arshes-cli/v2/internal/websocket"
 )
 
 // requestTimeout bounds each tool call that talks to the device,
