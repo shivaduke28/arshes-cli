@@ -13,8 +13,8 @@ import (
 	"time"
 
 	"github.com/fsnotify/fsnotify"
-	"github.com/shivaduke28/arshes-cli/internal/protocol"
-	"github.com/shivaduke28/arshes-cli/internal/websocket"
+	"github.com/shivaduke28/arshes-cli/v2/internal/protocol"
+	"github.com/shivaduke28/arshes-cli/v2/internal/websocket"
 	"github.com/spf13/cobra"
 )
 

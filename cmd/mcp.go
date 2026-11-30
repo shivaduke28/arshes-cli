@@ -12,8 +12,8 @@ import (
 	"syscall"
 	"time"
 
-	mcpserver "github.com/shivaduke28/arshes-cli/internal/mcp"
-	"github.com/shivaduke28/arshes-cli/internal/websocket"
+	mcpserver "github.com/shivaduke28/arshes-cli/v2/internal/mcp"
+	"github.com/shivaduke28/arshes-cli/v2/internal/websocket"
 	"github.com/spf13/cobra"
 )
 

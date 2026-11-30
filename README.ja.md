@@ -9,7 +9,7 @@ Arshes CLI は [Arshes Remote Editor Protocol v2](https://arshes.shivaduke28.net
 ## インストール
 
 ```bash
-go install github.com/shivaduke28/arshes-cli/cmd/arshes@latest
+go install github.com/shivaduke28/arshes-cli/v2/cmd/arshes@latest
 ```
 
 ### 必要なもの

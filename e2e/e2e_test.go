@@ -12,8 +12,8 @@ import (
 	"time"
 
 	"github.com/gorilla/websocket"
-	"github.com/shivaduke28/arshes-cli/internal/protocol"
-	ws "github.com/shivaduke28/arshes-cli/internal/websocket"
+	"github.com/shivaduke28/arshes-cli/v2/internal/protocol"
+	ws "github.com/shivaduke28/arshes-cli/v2/internal/websocket"
 )
 
 func TestE2EScenario(t *testing.T) {
