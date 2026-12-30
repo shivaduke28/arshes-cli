@@ -59,7 +59,7 @@ func NewServer(wsServer *ws.Server, wsAddr string) *Server {
 	mcpServer.AddTool(
 		mcp.NewTool(
 			"compile_shader",
-			mcp.WithDescription("Send shader code to the connected device for compilation. On success the device starts rendering with the shader. Returns whether the compilation succeeded, the compiler error message on failure, and the time it took on the device. A successful compilation may also return warnings, one 'WARNING: ...' entry per problem; when it does, fix the shader or tell the user about them. Does not return an image; use capture_image for that. Specify either 'code' or 'file' (file path to read shader from). If both are given, 'file' takes precedence."),
+			mcp.WithDescription("Send shader code to the connected device for compilation. On success the device starts rendering with the shader. Returns whether the compilation succeeded, the compiler error message on failure, and the time it took on the device. A successful compilation may also return warnings, one 'WARNING: ...' entry per problem; when it does, fix the shader or tell the user about them. Specify either 'code' or 'file' (file path to read shader from). If both are given, 'file' takes precedence."),
 			mcp.WithString("code", mcp.Description("Slang shader source code")),
 			mcp.WithString("file", mcp.Description("Path to a .slang file to compile")),
 		),
