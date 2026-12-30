@@ -85,7 +85,7 @@ ARSHES_TOKEN=mytoken arshes mcp --transport http
 
 | Tool | Description |
 |------|-------------|
-| `compile_shader` | Send shader code to the connected device for compilation. Accepts `code` (inline) or `file` (path to .slang file). Returns whether it succeeded, the compiler error on failure, any warnings on success, and the compile time on the device. Does not return an image. |
+| `compile_shader` | Send shader code to the connected device for compilation. Accepts `code` (inline) or `file` (path to .slang file). Returns whether it succeeded, the compiler error on failure, any warnings on success, and the compile time on the device. |
 | `capture_image` | Capture the next rendered frame as a JPEG (long edge up to 512 px). Returned inline, or saved to the `image` path if given. |
 | `get_uniforms` | Get the current values of the custom uniforms (`range`, `rgb`, `rgba`, `toggle`) of the shader being rendered. |
 | `set_uniforms` | Set custom uniform values with `values` (an object keyed by uniform name). If any value is invalid, nothing is changed. |
