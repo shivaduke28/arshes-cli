@@ -173,6 +173,49 @@ func TestCompileShaderSuccess(t *testing.T) {
 	}
 }
 
+func TestCompileShaderWarnings(t *testing.T) {
+	tests := []struct {
+		name   string
+		result string // raw result as sent by the app
+		want   string
+	}{
+		{
+			"no warnings member (older app)",
+			`{"success":true,"durationMs":120}`,
+			"compilation successful (120 ms)",
+		},
+		{
+			"empty warnings",
+			`{"success":true,"durationMs":120,"warnings":[]}`,
+			"compilation successful (120 ms)",
+		},
+		{
+			"one warning, passed through verbatim",
+			`{"success":true,"durationMs":120,"warnings":["100% 端末 %s"]}`,
+			"compilation successful (120 ms)\nWARNING: 100% 端末 %s",
+		},
+		{
+			"multiple warnings in order",
+			`{"success":true,"durationMs":120,"warnings":["first","second"]}`,
+			"compilation successful (120 ms)\nWARNING: first\nWARNING: second",
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			s, _ := setup(t, func(string) appReply {
+				return appReply{result: json.RawMessage(tt.result)}
+			})
+			res := callTool(t, s.handleCompileShader, map[string]any{"code": "ok"})
+			if res.IsError {
+				t.Error("warnings must not make the result an error")
+			}
+			if got := textOf(t, res); got != tt.want {
+				t.Errorf("got %q, want %q", got, tt.want)
+			}
+		})
+	}
+}
+
 func TestCaptureImage(t *testing.T) {
 	jpeg := []byte{0xff, 0xd8, 0xff, 0xd9}
 	b64 := base64.StdEncoding.EncodeToString(jpeg)

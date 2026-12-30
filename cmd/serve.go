@@ -38,6 +38,23 @@ func init() {
 	serveCmd.Flags().BoolVar(&enableLog, "log", false, "Enable logging to arshes.log (file will be overwritten on server start)")
 }
 
+// printCompileResult reports a compileShader result through logPrint
+// (format, ANSI color code, args).
+func printCompileResult(logPrint func(string, string, ...interface{}), result protocol.CompileShaderResult) {
+	if !result.Success {
+		errStr := result.ErrorMessage
+		if errStr == "" {
+			errStr = "unknown error"
+		}
+		logPrint("✗ Compile error (%g ms):\n%s\n", "\033[31m", result.DurationMs, errStr)
+		return
+	}
+	logPrint("✓ Compiled successfully (%g ms)\n", "\033[32m", result.DurationMs)
+	for _, w := range result.Warnings {
+		logPrint("WARNING: %s\n", "\033[33m", w)
+	}
+}
+
 func runServe(cmd *cobra.Command, args []string) error {
 	warnWeakToken(log.Default())
 
@@ -233,15 +250,7 @@ func runServe(cmd *cobra.Command, args []string) error {
 					logPrint("✗ Invalid compile result: %v\n", "\033[31m", err)
 					return
 				}
-				if result.Success {
-					logPrint("✓ Compiled successfully (%g ms)\n", "\033[32m", result.DurationMs)
-				} else {
-					errStr := result.ErrorMessage
-					if errStr == "" {
-						errStr = "unknown error"
-					}
-					logPrint("✗ Compile error (%g ms):\n%s\n", "\033[31m", result.DurationMs, errStr)
-				}
+				printCompileResult(logPrint, result)
 			})
 			debounceMu.Unlock()
 
