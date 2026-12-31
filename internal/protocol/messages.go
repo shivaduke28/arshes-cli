@@ -176,6 +176,10 @@ type CompileShaderResult struct {
 	Success      bool    `json:"success"`
 	DurationMs   float64 `json:"durationMs"`
 	ErrorMessage string  `json:"errorMessage,omitempty"`
+	// Warnings describes problems the shader author should address even though
+	// the compilation succeeded. Absent when there are none, and in responses
+	// from apps that predate the field.
+	Warnings []string `json:"warnings,omitempty"`
 }
 
 // CaptureImageResult is the result of the captureImage request.
